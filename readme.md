@@ -68,6 +68,10 @@ Deploy the component on a Kubernetes cluster by simply deploying the deployment 
 kubectl apply -f .\deploy\k8s\solar-prod-alert.yml -n solar-alert
 ```
 
+## Deploy with Docker Compose
+
+See the [Docker Compose deployment guide](docs/compose-deploy.md) for setup and troubleshooting instructions.
+
 ## Configuration
 
 Following configuration settings are required:

@@ -1,0 +1,17 @@
+services:
+  solar-alerter:
+    image: fgheysels/solarpoweralerter:0.0.21-arm64
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+      Logging__LogLevel__Default: ${Logging__LogLevel__Default:-Information}
+      HomeWizard__P1HostName: ${HomeWizard__P1HostName:?Set HomeWizard__P1HostName in .env}
+      QBus__IpAddress: ${QBus__IpAddress:?Set QBus__IpAddress in .env}
+      QBus__Port: ${QBus__Port:-8444}
+      QBus__Username: ${QBus__Username:?Set QBus__Username in .env}
+      QBus__Password: ${QBus__Password:?Set QBus__Password in .env}
+      QBus__SolarIndicators: ${QBus__SolarIndicators:?Set QBus__SolarIndicators in .env}
+      PowerUsageThresholds__NotEnoughProduction: ${PowerUsageThresholds__NotEnoughProduction:-200}
+      PowerUsageThresholds__OverProduction: ${PowerUsageThresholds__OverProduction:--800}
+      PowerUsageThresholds__ExtremeOverProduction: ${PowerUsageThresholds__ExtremeOverProduction:--2500}
